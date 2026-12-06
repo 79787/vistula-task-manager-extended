@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="statistics-author-student-id" content="REPLACE_WITH_PARTNER_STUDENT_ID">
+    <meta name="description" content="Live task completion statistics and task counts for every category.">
+    <title>Task Statistics | Task Manager</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./statistics.js"></script>
+  </head>
+  <body class="statistics-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./index.html" aria-label="Task Manager home"><span class="brand-mark" aria-hidden="true">TM</span><span>Task Manager</span></a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="./index.html">My tasks</a>
+          <a href="./statistics.html" aria-current="page">Statistics</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="container statistics-page">
+      <div class="page-intro">
+        <div>
+          <p class="muted">Task overview</p>
+          <h1>Statistics</h1>
+          <p>See your progress and how tasks are distributed across categories.</p>
+          <p id="statistics-author" class="muted statistics-author">Statistics page author · Student ID: not configured</p>
+        </div>
+        <div class="statistics-actions">
+          <button id="refresh-statistics" class="button" type="button">Refresh Statistics</button>
+          <a class="button button--secondary" href="./index.html">Back to Tasks</a>
+        </div>
+      </div>
+
+      <p id="statistics-status" class="message statistics-status" role="status" aria-live="polite">Loading live statistics...</p>
+      <p id="statistics-error" class="message message--error" role="alert" hidden></p>
+      <noscript><p class="message message--error">Enable JavaScript to load statistics from the task database.</p></noscript>
+
+      <section id="statistics-results" aria-label="Task statistics" aria-busy="true" hidden>
+        <div class="stats-grid statistics-grid">
+          <article class="card stat-card">
+            <h2>Total Tasks</h2>
+            <p id="statistics-total" class="statistics-value">0</p>
+          </article>
+          <article class="card stat-card">
+            <h2>Completed Tasks</h2>
+            <p id="statistics-completed" class="statistics-value">0</p>
+          </article>
+          <article class="card stat-card">
+            <h2>Incomplete Tasks</h2>
+            <p id="statistics-incomplete" class="statistics-value">0</p>
+          </article>
+          <article class="card stat-card">
+            <h2>Completion Rate</h2>
+            <p id="statistics-percentage" class="statistics-value">0%</p>
+            <progress id="statistics-progress" max="100" value="0" aria-label="Percentage of completed tasks">0%</progress>
+          </article>
+        </div>
+
+        <section class="card statistics-card statistics-category" aria-labelledby="category-statistics-title">
+          <div class="section-heading">
+            <h2 id="category-statistics-title">Tasks per Category</h2>
+          </div>
+          <p class="muted">Counts include completed and incomplete tasks. Empty categories are included.</p>
+          <div class="table-scroll">
+            <table class="statistics-category-table">
+              <caption class="sr-only">Number of tasks in each category</caption>
+              <thead>
+                <tr><th scope="col">Category</th><th scope="col">Tasks</th></tr>
+              </thead>
+              <tbody id="statistics-category-rows"></tbody>
+            </table>
+          </div>
+          <p id="statistics-category-empty" class="empty-state" hidden>No categories yet. Create a category on the Tasks page to organize your tasks.</p>
+        </section>
+        <p id="statistics-no-tasks" class="empty-state" hidden>No tasks yet. Add your first task on the Tasks page to start tracking progress.</p>
+        <p id="statistics-updated" class="muted"></p>
+      </section>
+    </main>
+  </body>
+</html>
