@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Manage tasks, organize categories, and track your progress.">
+    <title>Task Manager | My tasks</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./index.html" aria-label="Task Manager home"><span class="brand-mark" aria-hidden="true">TM</span><span>Task Manager</span></a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="./index.html" aria-current="page">My tasks</a>
+          <a href="./statistics.html">Statistics</a>
+        </nav>
+        <div class="student"><strong>Denys Pavlenko</strong><span>Student 79787</span></div>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <div class="page-intro">
+        <div><p class="eyebrow">A LITTLE MORE ORGANIZED</p><h1>Make room for what matters.</h1><p class="muted">A clear place for your tasks, from the first idea to the final check.</p></div>
+        <button id="refresh-button" class="button button--secondary" type="button">Refresh tasks</button>
+      </div>
+
+      <div id="notice" class="message" role="status" aria-live="polite" hidden></div>
+      <div id="connection-message" class="message message--error" role="alert" hidden></div>
+
+      <section class="stats-grid task-summary" aria-label="Task overview">
+        <div class="stat-card"><span class="stat-label">Total tasks</span><strong id="total-count">—</strong><span class="stat-detail">Everything in your workspace</span></div>
+        <div class="stat-card"><span class="stat-label">To do</span><strong id="pending-count">—</strong><span class="stat-detail">Ready for your attention</span></div>
+        <div class="stat-card"><span class="stat-label">Completed</span><strong id="completed-count">—</strong><span class="stat-detail">One less thing on your list</span></div>
+      </section>
+
+      <div class="workspace">
+        <aside class="composer-column" aria-label="Task and category forms">
+          <section class="card composer">
+            <div class="section-heading"><h2 id="form-heading">Create a task</h2><span id="editing-label" class="badge" hidden>Editing</span></div>
+            <p id="form-help" class="muted small">Give it a name and a place to belong.</p>
+            <form id="task-form">
+              <div class="form-field"><label for="task-title">Task title <span class="required" aria-hidden="true">*</span></label><input id="task-title" name="title" type="text" maxlength="200" placeholder="What needs to be done?" required autocomplete="off"></div>
+              <div class="form-field"><label for="task-description">Description <span class="optional">optional</span></label><textarea id="task-description" name="description" rows="4" maxlength="2000" placeholder="Add context, notes, or a useful detail."></textarea></div>
+              <div class="form-field"><label for="task-category">Category <span class="required" aria-hidden="true">*</span></label><select id="task-category" name="category_id" required disabled><option value="">Loading categories…</option></select></div>
+              <p id="category-hint" class="field-hint">Every task belongs to one category.</p>
+              <div class="form-actions"><button id="save-task" class="button" type="submit" disabled>Create task</button><button id="cancel-edit" class="button button--secondary" type="button" hidden>Cancel edit</button></div>
+            </form>
+          </section>
+
+          <section class="card category-card">
+            <div class="section-heading"><h2>Your categories</h2><span id="category-count" class="muted small">—</span></div>
+            <ul id="category-list" class="category-list" aria-label="Existing categories"></ul>
+            <form id="category-form" class="category-form"><label for="category-name">Add a category</label><div class="inline-field"><input id="category-name" name="name" type="text" maxlength="80" placeholder="e.g. University" required autocomplete="off"><button id="save-category" type="submit" class="button button--secondary">Add</button></div></form>
+          </section>
+        </aside>
+
+        <section class="card task-panel" aria-labelledby="tasks-heading">
+          <div class="task-panel-header"><div><h2 id="tasks-heading">Your task list</h2><p id="visible-count" class="muted small" aria-live="polite">Connecting to your database…</p></div><span class="list-symbol" aria-hidden="true">✓</span></div>
+          <div class="filters" aria-label="Filter tasks">
+            <div class="filter-field"><label for="category-filter">Category</label><select id="category-filter" disabled><option value="">All categories</option></select></div>
+            <div class="filter-field"><label for="status-filter">Status</label><select id="status-filter" disabled><option value="all">All tasks</option><option value="pending">To do</option><option value="completed">Completed</option></select></div>
+            <button id="clear-filters" type="button" class="text-button" hidden>Clear filters</button>
+          </div>
+          <div id="task-list" class="task-list" aria-busy="true"><div class="empty-state"><span class="empty-icon" aria-hidden="true">…</span><h3>Loading your workspace</h3><p>Fetching tasks and categories from the database.</p></div></div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer container"><span>Task Manager</span><span>Built for a little more focus.</span></footer>
+    <noscript><p class="message message--error">JavaScript is required to load and manage tasks. Please enable JavaScript in your browser.</p></noscript>
+  </body>
+</html>
